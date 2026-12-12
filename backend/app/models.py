@@ -1,3 +1,4 @@
+from sqlalchemy.orm import relationship
 from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String
 
 from app.database import Base
@@ -43,3 +44,9 @@ class Booking(Base):
     total_price = Column(Float, nullable=False)
     booked_at = Column(DateTime, nullable=False, default=utc_now)
     status = Column(String, nullable=False, default="confirmed")
+    event = relationship("Event")
+
+    @property
+    def can_cancel(self) -> bool:
+        """A booking can be cancelled while it is confirmed and its event has not started."""
+        return self.status == "confirmed" and self.event.event_date > utc_now()
