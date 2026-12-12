@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.dependencies import require_admin
 from app.models import Event
-from app.schemas import EventCreate, EventOut
+from app.schemas import EventCreate, EventOut, EventUpdate
 from app.dependencies import get_current_user, require_admin
 from app.timeutils import utc_now
 from datetime import datetime
@@ -79,3 +79,41 @@ def search_events(
         query = query.filter(Event.ticket_price <= max_price)
 
     return query.order_by(Event.event_date.asc()).all()
+@router.put("/{event_id}", response_model=EventOut)
+def update_event(
+    event_id: int,
+    payload: EventUpdate,
+    db: Session = Depends(get_db),
+    _admin=Depends(require_admin),
+):
+    """Update an event's details (admin only). The event code must stay unique."""
+    event = db.get(Event, event_id)
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    changes = payload.model_dump(exclude_none=True)
+    new_code = changes.get("code")
+    if new_code and new_code != event.code:
+        if db.query(Event).filter(Event.code == new_code).first():
+            raise HTTPException(status_code=409, detail="Event code already exists")
+
+    for field, value in changes.items():
+        setattr(event, field, value)
+    db.commit()
+    db.refresh(event)
+    return event
+
+
+@router.delete("/{event_id}", status_code=204)
+def delete_event(
+    event_id: int,
+    db: Session = Depends(get_db),
+    _admin=Depends(require_admin),
+):
+    """Delete an event (admin only)."""
+    event = db.get(Event, event_id)
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    db.delete(event)
+    db.commit()
