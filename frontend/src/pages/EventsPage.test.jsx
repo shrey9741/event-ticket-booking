@@ -93,4 +93,23 @@ describe('EventsPage', () => {
 
     expect(await screen.findByRole('button', { name: /sold out/i })).toBeDisabled()
   })
+
+  it('opens the booking dialog and refreshes events after booking', async () => {
+    apiFetch
+      .mockResolvedValueOnce([makeEvent()])
+      .mockResolvedValueOnce({ id: 9, tickets: 2, total_price: 998, status: 'confirmed' })
+      .mockResolvedValueOnce([makeEvent({ seats_available: 8 })])
+    render(<EventsPage />)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Book' }))
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    const input = screen.getByLabelText(/number of tickets/i)
+    await userEvent.clear(input)
+    await userEvent.type(input, '2')
+    await userEvent.click(screen.getByRole('button', { name: /confirm booking/i }))
+
+    expect(await screen.findByText(/booking confirmed/i)).toBeInTheDocument()
+    expect(await screen.findByText(/8 seats left/i)).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
 })
