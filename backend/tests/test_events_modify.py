@@ -108,3 +108,20 @@ def test_delete_requires_token(client, make_event):
     event = make_event(code="DEL-3")
 
     assert client.delete(f"/api/events/{event.id}").status_code == 401
+
+def test_cannot_delete_event_that_has_bookings(
+    client, make_event, db_session, user_token, admin_token, auth_header
+):
+    event = make_event(code="DEL-B", seats=10)
+    booked = client.post(
+        f"/api/events/{event.id}/book",
+        json={"tickets": 1},
+        headers=auth_header(user_token),
+    )
+    assert booked.status_code == 201
+
+    response = client.delete(f"/api/events/{event.id}", headers=auth_header(admin_token))
+
+    assert response.status_code == 409
+    assert "bookings" in response.json()["detail"].lower()
+    assert db_session.get(Event, event.id) is not None
