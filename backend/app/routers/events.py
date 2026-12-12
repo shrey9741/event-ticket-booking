@@ -1,17 +1,14 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
-
-from app.database import get_db
-from app.dependencies import require_admin
-from app.models import Event
-from app.schemas import AddSeats, EventCreate, EventOut, EventUpdate
-from app.dependencies import get_current_user, require_admin
-from app.timeutils import utc_now
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func
 from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.dependencies import get_current_user, require_admin
+from app.models import Booking, Event
+from app.schemas import AddSeats, EventCreate, EventOut, EventUpdate
+from app.timeutils import utc_now
 
 router = APIRouter(prefix="/api/events", tags=["events"])
 
@@ -32,6 +29,7 @@ def create_event(
     db.refresh(event)
     return event
 
+
 @router.get("", response_model=list[EventOut])
 def list_events(
     db: Session = Depends(get_db),
@@ -44,6 +42,8 @@ def list_events(
         .order_by(Event.event_date.asc())
         .all()
     )
+
+
 @router.get("/search", response_model=list[EventOut])
 def search_events(
     name: str | None = None,
@@ -79,6 +79,8 @@ def search_events(
         query = query.filter(Event.ticket_price <= max_price)
 
     return query.order_by(Event.event_date.asc()).all()
+
+
 @router.put("/{event_id}", response_model=EventOut)
 def update_event(
     event_id: int,
@@ -110,13 +112,19 @@ def delete_event(
     db: Session = Depends(get_db),
     _admin=Depends(require_admin),
 ):
-    """Delete an event (admin only)."""
+    """Delete an event (admin only). Events that have bookings cannot be deleted."""
     event = db.get(Event, event_id)
     if event is None:
         raise HTTPException(status_code=404, detail="Event not found")
+    if db.query(Booking).filter(Booking.event_id == event_id).first():
+        raise HTTPException(
+            status_code=409, detail="Event has bookings and cannot be deleted"
+        )
 
     db.delete(event)
     db.commit()
+
+
 @router.post("/{event_id}/add-seats", response_model=EventOut)
 def add_seats(
     event_id: int,
