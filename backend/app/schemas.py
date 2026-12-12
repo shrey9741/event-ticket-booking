@@ -51,3 +51,13 @@ class EventOut(BaseModel):
     event_date: datetime
     ticket_price: float
     seats_available: int
+class EventUpdate(BaseModel):
+    """Partial update: only the fields that are sent are changed."""
+
+    code: str | None = Field(default=None, min_length=1)
+    name: str | None = Field(default=None, min_length=1)
+    venue: str | None = Field(default=None, min_length=1)
+    category: str | None = Field(default=None, min_length=1)
+    event_date: datetime | None = None
+    ticket_price: float | None = Field(default=None, ge=0)
+    seats_available: int | None = Field(default=None, ge=0)
