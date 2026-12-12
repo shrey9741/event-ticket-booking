@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { apiFetch } from '../api/client'
+import BookingDialog from '../components/BookingDialog'
 import EventCard from '../components/EventCard'
 import FormField from '../components/FormField'
+import { formatPrice } from '../utils/format'
 
 const EMPTY_FILTERS = {
   name: '',
@@ -33,6 +35,8 @@ export default function EventsPage() {
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [bookingEvent, setBookingEvent] = useState(null)
+  const [notice, setNotice] = useState('')
   const latestRequest = useRef(0)
 
   const load = useCallback(async (activeFilters) => {
@@ -70,13 +74,35 @@ export default function EventsPage() {
     load(EMPTY_FILTERS)
   }
 
-  // Wired to the booking dialog in the next step.
-  const handleBook = () => {}
+  function handleBook(event) {
+    setNotice('')
+    setBookingEvent(event)
+  }
+
+  const closeDialog = useCallback(() => setBookingEvent(null), [])
+
+  function handleBooked(booking) {
+    const noun = booking.tickets === 1 ? 'ticket' : 'tickets'
+    setNotice(
+      `Booking confirmed! ${booking.tickets} ${noun} for ${bookingEvent.name} — total ${formatPrice(booking.total_price)}.`,
+    )
+    setBookingEvent(null)
+    load(filters)
+  }
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Upcoming events</h1>
       <p className="mt-1 text-slate-500">Find something great and book in a few clicks.</p>
+
+      {notice && (
+        <p
+          role="status"
+          className="mt-6 rounded-lg bg-emerald-50 px-4 py-3 font-medium text-emerald-700"
+        >
+          {notice}
+        </p>
+      )}
 
       <form
         onSubmit={handleSubmit}
@@ -165,6 +191,10 @@ export default function EventsPage() {
         {!loading &&
           events.map((event) => <EventCard key={event.id} event={event} onBook={handleBook} />)}
       </div>
+
+      {bookingEvent && (
+        <BookingDialog event={bookingEvent} onClose={closeDialog} onBooked={handleBooked} />
+      )}
     </section>
   )
 }
