@@ -29,3 +29,16 @@ const priceFormat = new Intl.NumberFormat('en-IN', {
 })
 
 export const formatPrice = (amount) => priceFormat.format(amount)
+
+const pad = (number) => String(number).padStart(2, '0')
+
+/** API datetime (UTC) -> value for an <input type="datetime-local"> in local time. */
+export function toInputDateTime(value) {
+  const date = parseEventDate(value)
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
+/** <input type="datetime-local"> value (local time) -> naive UTC datetime for the API. */
+export function fromInputDateTime(local) {
+  return new Date(local).toISOString().slice(0, 19)
+}
