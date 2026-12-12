@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { formatEventDate, formatPrice, hasStarted, parseEventDate } from './format'
+import {
+  formatEventDate,
+  formatPrice,
+  fromInputDateTime,
+  hasStarted,
+  parseEventDate,
+  toInputDateTime,
+} from './format'
 
 describe('parseEventDate', () => {
   it('reads a naive API datetime as UTC', () => {
@@ -39,5 +46,17 @@ describe('formatPrice', () => {
 describe('formatEventDate', () => {
   it('returns a readable date that includes the year', () => {
     expect(formatEventDate('2030-01-15T18:30:00')).toContain('2030')
+  })
+})
+
+describe('datetime-local conversion', () => {
+  it('converts an API datetime to the local input format', () => {
+    expect(toInputDateTime('2030-01-15T18:30:00')).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
+  })
+
+  it('round-trips through the input format back to the API datetime', () => {
+    const apiValue = '2030-01-15T18:30:00'
+
+    expect(fromInputDateTime(toInputDateTime(apiValue))).toBe(apiValue)
   })
 })
