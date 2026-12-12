@@ -77,3 +77,7 @@ class BookingOut(BaseModel):
     total_price: float
     booked_at: datetime
     status: str
+class AddSeats(BaseModel):
+    """Whole number of seats to add, at least 1."""
+
+    seats: int = Field(strict=True, ge=1)
