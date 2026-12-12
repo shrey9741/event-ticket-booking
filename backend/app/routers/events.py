@@ -5,6 +5,8 @@ from app.database import get_db
 from app.dependencies import require_admin
 from app.models import Event
 from app.schemas import EventCreate, EventOut
+from app.dependencies import get_current_user, require_admin
+from app.timeutils import utc_now
 
 router = APIRouter(prefix="/api/events", tags=["events"])
 
@@ -24,3 +26,16 @@ def create_event(
     db.commit()
     db.refresh(event)
     return event
+
+@router.get("", response_model=list[EventOut])
+def list_events(
+    db: Session = Depends(get_db),
+    _user=Depends(get_current_user),
+):
+    """List upcoming events, soonest first."""
+    return (
+        db.query(Event)
+        .filter(Event.event_date > utc_now())
+        .order_by(Event.event_date.asc())
+        .all()
+    )
