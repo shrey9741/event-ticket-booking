@@ -23,7 +23,7 @@ export default function EventCard({ event, onBook }) {
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg">
-      <div className="h-2 bg-gradient-to-r from-indigo-500 to-violet-500" />
+      <div className="h-2 bg-linear-to-r from-indigo-500 to-violet-500" />
       <div className="flex flex-1 flex-col gap-3 p-5">
         <span
           className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
