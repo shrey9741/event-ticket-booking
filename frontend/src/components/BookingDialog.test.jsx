@@ -40,7 +40,7 @@ describe('BookingDialog', () => {
     renderDialog()
 
     expect(screen.getByRole('dialog')).toBeInTheDocument()
-    expect(screen.getByText('Rock Night')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /rock night/i })).toBeInTheDocument()
     expect(screen.getByTestId('total')).toHaveTextContent('₹250')
   })
 
