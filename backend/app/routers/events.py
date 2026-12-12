@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.dependencies import require_admin
 from app.models import Event
-from app.schemas import EventCreate, EventOut, EventUpdate
+from app.schemas import AddSeats, EventCreate, EventOut, EventUpdate
 from app.dependencies import get_current_user, require_admin
 from app.timeutils import utc_now
 from datetime import datetime
@@ -117,3 +117,23 @@ def delete_event(
 
     db.delete(event)
     db.commit()
+@router.post("/{event_id}/add-seats", response_model=EventOut)
+def add_seats(
+    event_id: int,
+    payload: AddSeats,
+    db: Session = Depends(get_db),
+    _admin=Depends(require_admin),
+):
+    """Add seats to an event (admin only)."""
+    event = db.get(Event, event_id)
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    # Atomic increment, so it is safe alongside concurrent bookings.
+    db.query(Event).filter(Event.id == event_id).update(
+        {Event.seats_available: Event.seats_available + payload.seats},
+        synchronize_session=False,
+    )
+    db.commit()
+    db.refresh(event)
+    return event
