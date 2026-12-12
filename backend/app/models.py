@@ -1,7 +1,7 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String
 
 from app.database import Base
-from sqlalchemy import Column, DateTime, Float, Integer, String
+from app.timeutils import utc_now
 
 
 class User(Base):
@@ -27,3 +27,19 @@ class Event(Base):
     event_date = Column(DateTime, nullable=False, index=True)
     ticket_price = Column(Float, nullable=False)
     seats_available = Column(Integer, nullable=False)
+class Booking(Base):
+    """A user's booking of tickets for an event.
+
+    `total_price` is a snapshot (ticket price at booking time x tickets), so later
+    price changes never alter existing bookings. `status` is 'confirmed' or 'cancelled'.
+    """
+
+    __tablename__ = "bookings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    event_id = Column(Integer, ForeignKey("events.id"), nullable=False, index=True)
+    tickets = Column(Integer, nullable=False)
+    total_price = Column(Float, nullable=False)
+    booked_at = Column(DateTime, nullable=False, default=utc_now)
+    status = Column(String, nullable=False, default="confirmed")
