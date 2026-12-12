@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -6,8 +8,9 @@ from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
 from app.main import app
-from app.models import User
+from app.models import Event, User
 from app.security import create_access_token, hash_password
+from app.timeutils import utc_now
 
 
 @pytest.fixture
@@ -69,3 +72,31 @@ def auth_header():
         return {"Authorization": f"Bearer {token}"}
 
     return _build
+@pytest.fixture
+def make_event(db_session):
+    """Factory that inserts an event straight into the test DB (can create past events)."""
+
+    def _make(
+        code="EVT-1",
+        name=None,
+        venue="Main Hall",
+        category="concert",
+        days_from_now=5,
+        price=100.0,
+        seats=50,
+    ):
+        event = Event(
+            code=code,
+            name=name or f"Event {code}",
+            venue=venue,
+            category=category,
+            event_date=utc_now() + timedelta(days=days_from_now),
+            ticket_price=price,
+            seats_available=seats,
+        )
+        db_session.add(event)
+        db_session.commit()
+        db_session.refresh(event)
+        return event
+
+    return _make
