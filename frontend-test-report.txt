@@ -1,0 +1,70 @@
+
+> frontend@0.0.0 test
+> vitest run --passWithNoTests
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/dharm/event-ticket-booking/frontend[39m
+
+ [32m✓[39m src/app.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[33m 929[2mms[22m[39m
+   [32m✓[39m App routing [2m(2)[22m
+     [33m[2m✓[22m[39m sends anonymous visitors to the login page[33m 757[2mms[22m[39m
+ [32m✓[39m src/components/Navbar.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1121[2mms[22m[39m
+   [32m✓[39m Navbar [2m(4)[22m
+     [33m[2m✓[22m[39m offers login and sign up to anonymous visitors[33m 717[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1085[2mms[22m[39m
+   [32m✓[39m EventCard [2m(4)[22m
+     [33m[2m✓[22m[39m shows the event details[33m 760[2mms[22m[39m
+ [32m✓[39m src/pages/BookingsPage.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1810[2mms[22m[39m
+   [32m✓[39m BookingsPage [2m(7)[22m
+     [33m[2m✓[22m[39m shows the booking details[33m 303[2mms[22m[39m
+     [33m[2m✓[22m[39m shows an error when loading fails[33m 473[2mms[22m[39m
+     [33m[2m✓[22m[39m cancels a booking after confirmation and refreshes the list[33m 350[2mms[22m[39m
+ [32m✓[39m src/auth/AuthContext.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1228[2mms[22m[39m
+   [32m✓[39m AuthProvider [2m(7)[22m
+     [33m[2m✓[22m[39m login stores the token and loads the user[33m 652[2mms[22m[39m
+ [32m✓[39m src/components/BookingDialog.test.jsx [2m([22m[2m8 tests[22m[2m)[22m[33m 2345[2mms[22m[39m
+   [32m✓[39m BookingDialog [2m(8)[22m
+     [33m[2m✓[22m[39m shows the event and the total for one ticket[33m 804[2mms[22m[39m
+     [33m[2m✓[22m[39m updates the total when the ticket count changes[33m 343[2mms[22m[39m
+     [33m[2m✓[22m[39m books the tickets and reports the booking[33m 369[2mms[22m[39m
+ [32m✓[39m src/pages/LoginPage.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 2096[2mms[22m[39m
+   [32m✓[39m LoginPage [2m(4)[22m
+     [33m[2m✓[22m[39m submits the credentials and goes to events[33m 1374[2mms[22m[39m
+     [33m[2m✓[22m[39m shows the error when login fails[33m 573[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[33m 2913[2mms[22m[39m
+   [32m✓[39m EventsPage [2m(7)[22m
+     [33m[2m✓[22m[39m loads and shows upcoming events[33m 369[2mms[22m[39m
+     [33m[2m✓[22m[39m shows an error when loading fails[33m 469[2mms[22m[39m
+     [33m[2m✓[22m[39m searches with the chosen filters[33m 1093[2mms[22m[39m
+     [33m[2m✓[22m[39m clears the filters and reloads all events[33m 339[2mms[22m[39m
+     [33m[2m✓[22m[39m opens the booking dialog and refreshes events after booking[33m 447[2mms[22m[39m
+ [32m✓[39m src/pages/RegisterPage.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 3245[2mms[22m[39m
+   [32m✓[39m RegisterPage [2m(4)[22m
+     [33m[2m✓[22m[39m creates the account and goes to events[33m 1820[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a short password without calling the API[33m 699[2mms[22m[39m
+     [33m[2m✓[22m[39m shows the error returned by the server[33m 607[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.jsx [2m([22m[2m10 tests[22m[2m)[22m[33m 3686[2mms[22m[39m
+   [32m✓[39m AdminPage [2m(10)[22m
+     [33m[2m✓[22m[39m shows an error when loading fails[33m 425[2mms[22m[39m
+     [33m[2m✓[22m[39m opens the new event form[33m 363[2mms[22m[39m
+     [33m[2m✓[22m[39m creates an event and refreshes the list[33m 1444[2mms[22m[39m
+     [33m[2m✓[22m[39m adds seats to an event[33m 305[2mms[22m[39m
+ [32m✓[39m src/components/EventFormDialog.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[33m 4794[2mms[22m[39m
+   [32m✓[39m EventFormDialog [2m(6)[22m
+     [33m[2m✓[22m[39m creates an event and reports it[33m 2330[2mms[22m[39m
+     [33m[2m✓[22m[39m shows the server error and stays open[33m 1109[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects invalid seats without calling the API[33m 889[2mms[22m[39m
+     [33m[2m✓[22m[39m prefills an existing event and saves changes with PUT[33m 315[2mms[22m[39m
+ [32m✓[39m src/utils/format.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/api/client.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/components/RouteGuards.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[32m 117[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m86 passed[39m[22m[90m (86)[39m
+[2m   Start at [22m 02:04:44
+[2m   Duration [22m 21.81s[2m (environment 72%, tests 13%, setup 9%, import 5%, worker 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 14 times[39m[2m · 136.11s total, 72% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
