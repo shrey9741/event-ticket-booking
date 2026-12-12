@@ -5,6 +5,7 @@ import App from './App'
 import { useAuth } from './auth/AuthContext'
 
 vi.mock('./auth/AuthContext', () => ({ useAuth: vi.fn() }))
+vi.mock('./api/client', () => ({ apiFetch: vi.fn().mockResolvedValue([]) }))
 
 const renderApp = (path) =>
   render(
