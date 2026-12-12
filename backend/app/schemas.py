@@ -61,3 +61,19 @@ class EventUpdate(BaseModel):
     event_date: datetime | None = None
     ticket_price: float | None = Field(default=None, ge=0)
     seats_available: int | None = Field(default=None, ge=0)
+class BookingCreate(BaseModel):
+    """Whole number of tickets, at least 1. Strict so 1.5 or "2" are rejected."""
+
+    tickets: int = Field(strict=True, ge=1)
+
+
+class BookingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+    event_id: int
+    tickets: int
+    total_price: float
+    booked_at: datetime
+    status: str
