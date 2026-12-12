@@ -100,3 +100,6 @@ def make_event(db_session):
         return event
 
     return _make
+@pytest.fixture
+def other_user_token(db_session):
+    return _make_token(db_session, "other@example.com", "user")
