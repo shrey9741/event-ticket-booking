@@ -81,3 +81,8 @@ class AddSeats(BaseModel):
     """Whole number of seats to add, at least 1."""
 
     seats: int = Field(strict=True, ge=1)
+class BookingDetailOut(BookingOut):
+    """A booking with its event details and whether it can still be cancelled."""
+
+    event: EventOut
+    can_cancel: bool
