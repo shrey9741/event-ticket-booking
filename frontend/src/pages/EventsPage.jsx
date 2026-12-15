@@ -192,6 +192,7 @@ export default function EventsPage() {
           events.map((event) => <EventCard key={event.id} event={event} onBook={handleBook} />)}
       </div>
 
+      
       {bookingEvent && (
         <BookingDialog event={bookingEvent} onClose={closeDialog} onBooked={handleBooked} />
       )}
