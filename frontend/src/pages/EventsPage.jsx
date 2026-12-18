@@ -193,6 +193,7 @@ export default function EventsPage() {
       </div>
 
       
+      
       {bookingEvent && (
         <BookingDialog event={bookingEvent} onClose={closeDialog} onBooked={handleBooked} />
       )}
